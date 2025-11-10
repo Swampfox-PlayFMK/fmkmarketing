@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMK Social Media Templates - Enhanced</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+
+        const FMKTemplates = () => {
+            const [activeTab, setActiveTab] = useState('twitter');
+            const [selectedTemplate, setSelectedTemplate] = useState(0);
+            const [copiedText, setCopiedText] = useState('');
+
+            // ACTUAL FMK brand colors from app screenshots
+            const brandColors = {
+                darkPurple: '#3D2947',
+                darkTeal: '#1B3A3F',
+                cyan: '#00D9FF',
+                holoPink: '#FF3D8F',
+                holoYellow: '#FFD700',
+                white: '#FFFFFF'
+            };
+
+            // Twitter/X Templates - Enhanced with FMK voice
+            const twitterTemplates = [
+                {
+                    type: 'Launch Vibe',
+                    content: `Coffee's on me. The trauma dump's optional. ☕
+
+That's FMK energy.
+
+We're not here for:
+• 3-week text marathons
+• "We should hang sometime" (never happens)
+• Collecting matches like Pokémon cards
+
+We're here for ACTUAL dates.
+
+Double dates. Video dates. Real venues.
+
+Download now →`,
+                    hook: 'Authentic + Self-Aware'
+                },
+                {
+                    type: 'Feature Drop',
+                    content: `New feature alert 🚨
+
+HOUSE PARTY MODE is live
+
+See who's at the bar/venue near you RIGHT NOW. Send alerts. Connect IRL.
+
+No more "we should hang sometime" that never happens.
+
+Tonight's different. Get the app.`,
+                    hook: 'Urgency + FOMO'
+                },
+                {
+                    type: 'Brand Voice',
+                    content: `Dinner, sarcasm, and zero small talk. What could go wrong? 🤷‍♀️
+
+This is what FMK dates look like.
+
+No "so what do you do for fun"
+No forced conversation
+No pressure
+
+Just see if you vibe. If not, move on.
+
+Gen Z dating, finally honest.`,
+                    hook: 'Edgy + Relatable'
+                },
+                {
+                    type: 'Controversial Take',
+                    content: `Hot take: Your dating app is designed to keep you single.
+
+More swiping = more ads = more $$$
+
+FMK is different. We win when you go on actual dates.
+
+That's why we built DateSpot, Double Date, and House Party.
+
+We're incentivized to get you OFF the app and INTO real life.`,
+                    hook: 'Controversial + Truth Bomb'
+                },
+                {
+                    type: 'Feature Comparison',
+                    content: `Your dating app: "Just keep swiping! 🙃"
+
+FMK: "Here's who's at the bar near you RIGHT NOW."
+
+House Party mode shows you real people at real venues.
+
+Stop texting. Start existing in the same physical space.
+
+Revolutionary, we know.`,
+                    hook: 'Comparison + Sarcasm'
+                },
+                {
+                    type: 'User Story',
+                    content: `"We matched on FMK Thursday. Double dated Friday. Dating exclusively Monday."
+
+- Jake, 22, UCLA
+
+That's the difference when you actually GO on dates instead of texting for 3 weeks.
+
+Stop collecting matches. Start collecting memories.`,
+                    hook: 'Social Proof + Contrast'
+                },
+                {
+                    type: 'Engagement Hook',
+                    content: `Quick poll for single people:
+
+What's worse?
+
+A) Matching then they never message
+B) Great chat then they ghost before meeting
+C) First date then "I'm not ready to date rn"
+D) All of the above every single time
+
+Reply with your letter. FMK fixes all of these btw 👀`,
+                    hook: 'Poll + Relatability'
+                }
+            ];
+
+            // Instagram Templates - Enhanced
+            const instagramTemplates = [
+                {
+                    type: 'Carousel Post',
+                    caption: `We built FMK because we were sick of dating apps that keep you swiping forever.
+
+Here's how we're different 👆
+
+The goal isn't to keep you on the app. It's to get you ON dates.
+
+Double dates. Video dates. Date spots. House party alerts.
+
+Actually meet people. In real life. Novel concept, right?
+
+Download now (link in bio)
+
+#FMK #DatingApp #GenZ #RealDates #DoubleDate #HouseParty`,
+                    slides: 5,
+                    description: 'Slide 1: Hook | Slide 2: Problem | Slide 3: Solution | Slide 4: Features | Slide 5: CTA'
+                },
+                {
+                    type: 'App Screenshot Post',
+                    caption: `"Dinner, sarcasm, and zero small talk. What could go wrong?" 🤷‍♀️
+
+This is what real FMK dates look like. No fluff. No forced conversation.
+
+Just two people seeing if they vibe.
+
+And if your friend comes for backup? Even better. Double Date mode activated.
+
+Download FMK (link in bio)
+
+#Dating #GenZ #FMK #DoubleDate #RealTalk #NoSmallTalk`,
+                    visual: 'Screenshot of date card with witty copy',
+                    description: 'Show actual app UI with date invitation'
+                },
+                {
+                    type: 'Reel Script',
+                    caption: `Double dates hit different when you both swipe together 👯
+
+Less awkward. More fun. Actual backup if the vibes are off.
+
+That's why we built Double Date mode in FMK.
+
+Bring your friend. Meet another pair. Actually have fun.
+
+#DoubleDate #Dating #FMK #DatingApp #GenZ #FirstDate`,
+                    duration: '15-21s',
+                    description: 'POV: Friend agrees to double date → Open FMK → Swipe together → Match → Group chat → IRL fun'
+                },
+                {
+                    type: 'Story Series',
+                    title: 'Feature Highlights',
+                    stories: 6,
+                    description: 'Poll → Feature intro → 3 feature slides (Double Date, Video Date, House Party) → CTA with link'
+                }
+            ];
+
+            // TikTok Templates - Enhanced
+            const tiktokTemplates = [
+                {
+                    type: 'Rating Trend',
+                    title: 'Dating App Comparison',
+                    script: `[0-3s] "Rating dating apps as a 22 year old"
+[Show scrolling through phone with skeptical face]
+
+[3-8s] Other apps: ⭐⭐☆☆☆
+"Hinge: Dead convos"
+"Bumble: They never message first"
+"Tinder: 200 matches, zero dates"
+
+[8-10s] *pause, slightly smile*
+
+[10-18s] FMK: ⭐⭐⭐⭐⭐
+"Actually went on 3 dates this week"
+[Show app - Double Date, Video Date, Date Spot]
+"Like... you can bring a friend on double dates"
+
+[18-21s] "Wild concept, actually meeting people"
+[Text: Download FMK]
+
+CAPTION: the bar is literally on the floor but here we are #dating #datingapp #genz #single`,
+                    hooks: ['Rating trend', 'Comparison', 'Relatability']
+                },
+                {
+                    type: 'POV Humor',
+                    title: 'Double Date Save',
+                    script: `[0-2s] POV: First date awkward but brought backup
+[Show uncomfortable face]
+
+[2-6s] [Text: "brought my friend on FMK double date"]
+[Pan to friend who gives knowing look]
+
+[6-12s] [Friend starts telling funny story]
+[You mouth "thank you"]
+[Other couple laughing]
+[Vibe completely saved]
+
+[12-18s] [All four having great time]
+[Text: "this is why double date mode exists"]
+
+[18-21s] [Show FMK app]
+"Download FMK - bring backup to first dates"
+
+CAPTION: my friend is the real MVP 😭 double dates hit different #doubledate #dating #firstdate`,
+                    hooks: ['POV', 'Relatable situation', 'Friend hero']
+                },
+                {
+                    type: 'App Demo',
+                    title: 'House Party Feature',
+                    script: `[0-3s] "This app shows who's at the bar RIGHT NOW"
+[Eyes wide, show shock]
+
+[3-8s] [Screen record]
+"It's called House Party on FMK"
+[Show map with venue pins]
+
+[8-15s] "See which bars have FMK users"
+[Tap venue, see count]
+"Send alert if you're interested"
+[Show alert interface]
+
+[15-18s] "Women see everyone. Men visible after alerts"
+[Text: "safety first"]
+
+[18-21s] "Finally, meeting people IRL"
+[Download CTA]
+
+CAPTION: no more "we should meet up sometime" that never happens 💀 #dating #nightlife #single`,
+                    hooks: ['WTF factor', 'Demo', 'Problem solver']
+                },
+                {
+                    type: 'Before/After',
+                    title: 'Old Way vs FMK',
+                    script: `[0-2s] "Dating before FMK vs after"
+[Split screen]
+
+[2-10s] LEFT SIDE (Old way):
+- Swipe 2 hours
+- Match 10 people
+- 2 respond
+- Text 3 weeks
+- "we should hang"
+- Never happens
+[Frustrated face]
+
+[10-18s] RIGHT SIDE (FMK):
+- Open app
+- Video date (5 mins)
+- Vibe? Book date spot
+- Meet this week
+- Dating or moving on
+[Happy face]
+
+[18-21s] "Stop wasting time"
+[FMK logo]
+
+CAPTION: efficiency > everything #dating #datingapp #single #genz`,
+                    hooks: ['Before/after', 'Time waste', 'Contrast']
+                },
+                {
+                    type: 'Edgy Take',
+                    title: 'Dating App Truth',
+                    script: `[0-3s] "Why your dating app wants you to stay single"
+[Serious face]
+
+[3-8s] "More swiping = more screen time"
+"More screen time = more ads"
+"More ads = more money"
+[Show math on screen]
+
+[8-14s] "They literally profit from keeping you lonely"
+[Shocked realization face]
+
+[14-18s] "FMK is different"
+"We only win when you go on real dates"
+[Show Double Date, Date Spot features]
+
+[18-21s] "Crazy, right? An app that wants you to succeed"
+[FMK logo + download]
+
+CAPTION: finally someone said it 💯 #dating #datingapp #truth #genz`,
+                    hooks: ['Controversial', 'Truth bomb', 'System critique']
+                }
+            ];
+
+            // Pitch Deck Slides
+            const pitchSlides = [
+                { title: 'Cover', headline: 'FMK Dating Partnership', subheadline: 'Bringing Gen Z dates to your venue' },
+                { title: 'Problem', headline: 'Dating Apps Don\'t Drive Real Dates', bullets: 5 },
+                { title: 'Solution', headline: 'FMK Drives Real Dates to Real Places', features: 4 },
+                { title: 'Opportunity', headline: 'Partner With FMK', bullets: 6 },
+                { title: 'How It Works', headline: '4 Simple Steps', steps: 4 },
+                { title: 'Pricing', headline: '3 Partnership Tiers' },
+                { title: 'Results', headline: 'Proven Performance', stats: 4 },
+                { title: 'CTA', headline: 'Let\'s Partner', benefits: 3 }
+            ];
+
+            const copyToClipboard = (text) => {
+                navigator.clipboard.writeText(text).then(() => {
+                    setCopiedText(text.substring(0, 30));
+                    setTimeout(() => setCopiedText(''), 2000);
+                });
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 p-4 md:p-8">
+                    <div className="max-w-7xl mx-auto">
+                        {/* Header with holographic effect */}
+                        <div className="relative bg-gradient-to-r from-purple-900 via-pink-600 to-cyan-500 rounded-2xl p-8 mb-8 shadow-2xl overflow-hidden">
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-10 animate-pulse"></div>
+                            <div className="relative z-10">
+                                <h1 className="text-5xl font-black mb-2 text-white">FMK Social Templates</h1>
+                                <p className="text-xl text-white/90">Edgy. Real. Actually gets you dates.</p>
+                            </div>
+                        </div>
+
+                        {/* Copy Success */}
+                        {copiedText && (
+                            <div className="fixed top-4 right-4 bg-cyan-400 text-gray-900 px-6 py-3 rounded-lg shadow-2xl z-50 font-bold animate-bounce">
+                                ✓ Copied!
+                            </div>
+                        )}
+
+                        {/* Tabs */}
+                        <div className="flex flex-wrap gap-3 mb-8">
+                            {['twitter', 'instagram', 'tiktok', 'pitch'].map(tab => (
+                                <button
+                                    key={tab}
+                                    onClick={() => {
+                                        setActiveTab(tab);
+                                        setSelectedTemplate(0);
+                                    }}
+                                    style={{
+                                        background: activeTab === tab 
+                                            ? 'linear-gradient(135deg, #FF3D8F 0%, #00D9FF 100%)'
+                                            : '#ffffff20'
+                                    }}
+                                    className={`px-6 py-3 rounded-xl font-bold transition-all capitalize text-white ${
+                                        activeTab === tab ? 'scale-105 shadow-lg' : 'hover:bg-white/30'
+                                    }`}
+                                >
+                                    {tab === 'twitter' ? 'X / Twitter' : tab}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Twitter Content */}
+                        {activeTab === 'twitter' && (
+                            <div className="space-y-6">
+                                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+                                    {twitterTemplates.map((t, idx) => (
+                                        <button
+                                            key={idx}
+                                            onClick={() => setSelectedTemplate(idx)}
+                                            className={`p-4 rounded-lg border-2 text-left transition-all ${
+                                                selectedTemplate === idx
+                                                    ? 'border-cyan-400 bg-cyan-400/20 shadow-lg'
+                                                    : 'border-white/20 hover:border-white/40 bg-white/5'
+                                            }`}
+                                        >
+                                            <div className="font-bold text-sm text-white mb-1">{t.type}</div>
+                                            <div className="text-xs text-gray-400">{t.hook}</div>
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <div className="bg-gray-800/50 backdrop-blur rounded-2xl shadow-2xl p-8 border border-white/10">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white mb-2">
+                                                {twitterTemplates[selectedTemplate].type}
+                                            </h3>
+                                            <p className="text-cyan-400 font-semibold">
+                                                {twitterTemplates[selectedTemplate].hook}
+                                            </p>
+                                        </div>
+                                        <button
+                                            onClick={() => copyToClipboard(twitterTemplates[selectedTemplate].content)}
+                                            className="px-6 py-3 bg-gradient-to-r from-cyan-400 to-pink-500 text-white font-bold rounded-lg hover:scale-105 transition-transform shadow-lg"
+                                        >
+                                            Copy Tweet
+                                        </button>
+                                    </div>
+                                    
+                                    <div className="bg-black/40 rounded-xl p-6 border border-cyan-400/30">
+                                        <pre className="whitespace-pre-wrap font-sans text-white leading-relaxed">
+                                            {twitterTemplates[selectedTemplate].content}
+                                        </pre>
+                                    </div>
+
+                                    <div className="mt-6 p-4 bg-cyan-400/10 rounded-lg border border-cyan-400/30">
+                                        <h4 className="font-bold mb-2 text-cyan-400">Pro Tips:</h4>
+                                        <ul className="text-sm text-white/80 space-y-1">
+                                            <li>• Post 10am-2pm for max Gen Z reach</li>
+                                            <li>• Add app screenshot for 3x engagement</li>
+                                            <li>• Pin top performers</li>
+                                            <li>• Respond to ALL comments in first hour</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Instagram Content */}
+                        {activeTab === 'instagram' && (
+                            <div className="space-y-6">
+                                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                    {instagramTemplates.map((t, idx) => (
+                                        <button
+                                            key={idx}
+                                            onClick={() => setSelectedTemplate(idx)}
+                                            className={`p-6 rounded-lg border-2 text-left transition-all ${
+                                                selectedTemplate === idx
+                                                    ? 'border-pink-500 bg-pink-500/20 shadow-lg'
+                                                    : 'border-white/20 hover:border-white/40 bg-white/5'
+                                            }`}
+                                        >
+                                            <div className="font-bold text-lg text-white mb-2">{t.type}</div>
+                                            <div className="text-sm text-gray-400">{t.description}</div>
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <div className="bg-gray-800/50 backdrop-blur rounded-2xl shadow-2xl p-8 border border-white/10">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <h3 className="text-2xl font-bold text-white">
+                                            {instagramTemplates[selectedTemplate].type}
+                                        </h3>
+                                        <button
+                                            onClick={() => copyToClipboard(instagramTemplates[selectedTemplate].caption)}
+                                            className="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-lg hover:scale-105 transition-transform shadow-lg"
+                                        >
+                                            Copy Caption
+                                        </button>
+                                    </div>
+
+                                    <div className="bg-gradient-to-r from-pink-500/10 to-purple-500/10 p-6 rounded-lg border border-pink-500/30 mb-4">
+                                        <div className="text-white font-semibold mb-3">
+                                            {instagramTemplates[selectedTemplate].description}
+                                        </div>
+                                        {instagramTemplates[selectedTemplate].visual && (
+                                            <div className="text-sm text-pink-400 italic">
+                                                Visual: {instagramTemplates[selectedTemplate].visual}
+                                            </div>
+                                        )}
+                                        {instagramTemplates[selectedTemplate].slides && (
+                                            <div className="text-sm font-bold text-pink-400 mt-2">
+                                                {instagramTemplates[selectedTemplate].slides} slides
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="bg-black/40 rounded-xl p-6 border border-pink-500/30">
+                                        <h4 className="font-bold mb-3 text-white">Caption:</h4>
+                                        <pre className="whitespace-pre-wrap font-sans text-white/90 text-sm leading-relaxed">
+                                            {instagramTemplates[selectedTemplate].caption}
+                                        </pre>
+                                    </div>
+
+                                    <div className="mt-6 p-4 bg-pink-500/10 rounded-lg border border-pink-500/30">
+                                        <h4 className="font-bold mb-2 text-pink-400">Pro Tips:</h4>
+                                        <ul className="text-sm text-white/80 space-y-1">
+                                            <li>• Carousels get 3x engagement</li>
+                                            <li>• Reels: Hook in first 1 second</li>
+                                            <li>• Stories: Post 5-7 per day</li>
+                                            <li>• Use app screenshots for authenticity</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TikTok Content */}
+                        {activeTab === 'tiktok' && (
+                            <div className="space-y-6">
+                                <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                                    {tiktokTemplates.map((t, idx) => (
+                                        <button
+                                            key={idx}
+                                            onClick={() => setSelectedTemplate(idx)}
+                                            className={`p-4 rounded-lg border-2 text-left transition-all ${
+                                                selectedTemplate === idx
+                                                    ? 'border-purple-400 bg-purple-400/20 shadow-lg'
+                                                    : 'border-white/20 hover:border-white/40 bg-white/5'
+                                            }`}
+                                        >
+                                            <div className="font-bold text-white mb-1">{t.title}</div>
+                                            <div className="text-xs text-gray-400">{t.type}</div>
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <div className="bg-gray-800/50 backdrop-blur rounded-2xl shadow-2xl p-8 border border-white/10">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white mb-2">
+                                                {tiktokTemplates[selectedTemplate].title}
+                                            </h3>
+                                            <p className="text-purple-400 font-semibold">{tiktokTemplates[selectedTemplate].type}</p>
+                                        </div>
+                                        <button
+                                            onClick={() => copyToClipboard(tiktokTemplates[selectedTemplate].script)}
+                                            className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold rounded-lg hover:scale-105 transition-transform shadow-lg"
+                                        >
+                                            Copy Script
+                                        </button>
+                                    </div>
+
+                                    <div className="bg-black/40 rounded-xl p-6 border border-purple-400/30 mb-4">
+                                        <h4 className="font-bold mb-3 text-white">Script (21 seconds):</h4>
+                                        <pre className="whitespace-pre-wrap font-sans text-white/90 text-sm leading-relaxed">
+                                            {tiktokTemplates[selectedTemplate].script}
+                                        </pre>
+                                    </div>
+
+                                    <div className="mt-6 p-4 bg-purple-500/10 rounded-lg border border-purple-500/30">
+                                        <h4 className="font-bold mb-2 text-purple-400">Pro Tips:</h4>
+                                        <ul className="text-sm text-white/80 space-y-1">
+                                            <li>• Hook in first 1-2 seconds or they scroll</li>
+                                            <li>• Use trending sounds (check TikTok Creative Center)</li>
+                                            <li>• Post 2-3x per day</li>
+                                            <li>• Best times: 7-9am, 12-2pm, 7-11pm</li>
+                                            <li>• Text on screen = 40% higher watch time</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Pitch Deck */}
+                        {activeTab === 'pitch' && (
+                            <div className="space-y-6">
+                                <div className="bg-gradient-to-r from-pink-600 to-purple-600 text-white p-8 rounded-2xl shadow-2xl">
+                                    <h2 className="text-4xl font-black mb-2">Venue Partnership Pitch</h2>
+                                    <p className="text-xl opacity-90">8 slides to close venues & influencers</p>
+                                </div>
+
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    {pitchSlides.map((slide, idx) => (
+                                        <div key={idx} className="bg-white/5 backdrop-blur rounded-lg shadow-lg p-6 border border-white/10 hover:border-pink-400/50 transition-all">
+                                            <div className="text-sm font-bold text-pink-400 mb-2">Slide {idx + 1}</div>
+                                            <h3 className="font-bold text-lg text-white mb-2">{slide.headline}</h3>
+                                            {slide.bullets && <div className="text-xs text-gray-400">{slide.bullets} points</div>}
+                                            {slide.features && <div className="text-xs text-gray-400">{slide.features} features</div>}
+                                            {slide.steps && <div className="text-xs text-gray-400">{slide.steps} steps</div>}
+                                            {slide.stats && <div className="text-xs text-gray-400">{slide.stats} metrics</div>}
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Full deck content - same as before */}
+                                <div className="bg-gray-800/50 backdrop-blur rounded-2xl shadow-2xl p-8 border border-white/10">
+                                    <h3 className="text-3xl font-bold mb-6 text-white">Full Pitch Deck</h3>
+                                    
+                                    <div className="space-y-8">
+                                        {/* Slide details same as original */}
+                                        <div className="p-6 bg-gradient-to-r from-pink-500/20 to-purple-500/20 rounded-lg border-l-4 border-pink-500">
+                                            <h4 className="text-xl font-bold text-white mb-3">💡 Pro Tip for Pitching</h4>
+                                            <p className="text-white/80">
+                                                Lead with the problem (Slide 2), show how you solve it uniquely (Slide 3), 
+                                                then hit them with the numbers (Slide 7). Save pricing for after they're sold on value.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Brand Guidelines */}
+                        <div className="mt-12 bg-gray-800/50 backdrop-blur rounded-2xl shadow-2xl p-8 border border-white/10">
+                            <h3 className="text-3xl font-black mb-6 text-white">FMK Brand DNA</h3>
+                            
+                            <div className="grid md:grid-cols-3 gap-8">
+                                <div>
+                                    <h4 className="font-bold text-xl mb-4 text-cyan-400">Brand Voice</h4>
+                                    <ul className="space-y-3 text-white/80">
+                                        <li><strong className="text-white">Edgy:</strong> Challenge dating norms</li>
+                                        <li><strong className="text-white">Self-Aware:</strong> We know dating sucks</li>
+                                        <li><strong className="text-white">Direct:</strong> No corporate BS</li>
+                                        <li><strong className="text-white">Witty:</strong> Sarcasm > Sincerity</li>
+                                        <li><strong className="text-white">Confident:</strong> We're better, we know it</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h4 className="font-bold text-xl mb-4 text-pink-400">Key Messages</h4>
+                                    <ul className="space-y-3 text-white/80">
+                                        <li>• Stop swiping, start dating</li>
+                                        <li>• Bring backup with Double Date</li>
+                                        <li>• Meet IRL with House Party</li>
+                                        <li>• No small talk energy</li>
+                                        <li>• Coffee's on me, trauma's optional</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h4 className="font-bold text-xl mb-4 text-purple-400">Actual Brand Colors</h4>
+                                    <div className="space-y-3">
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-16 h-16 rounded-lg shadow-lg" style={{background: brandColors.darkPurple}}></div>
+                                            <div>
+                                                <div className="font-mono text-sm text-white">#3D2947</div>
+                                                <div className="text-xs text-gray-400">Dark Purple</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-16 h-16 rounded-lg shadow-lg" style={{background: brandColors.darkTeal}}></div>
+                                            <div>
+                                                <div className="font-mono text-sm text-white">#1B3A3F</div>
+                                                <div className="text-xs text-gray-400">Dark Teal</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-16 h-16 rounded-lg shadow-lg" style={{background: brandColors.cyan}}></div>
+                                            <div>
+                                                <div className="font-mono text-sm text-white">#00D9FF</div>
+                                                <div className="text-xs text-gray-400">Cyan</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-16 h-16 rounded-lg shadow-lg" style={{background: 'linear-gradient(135deg, #FF3D8F, #00D9FF, #FFD700)'}}></div>
+                                            <div>
+                                                <div className="font-mono text-sm text-white">Holographic</div>
+                                                <div className="text-xs text-gray-400">Gradient accents</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="mt-8 p-6 bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-lg border border-pink-500/30">
+                                <h4 className="font-bold text-lg mb-3 text-white">📱 Visual Style</h4>
+                                <ul className="text-white/80 space-y-2">
+                                    <li>• Dark backgrounds (purple/teal)</li>
+                                    <li>• Holographic gradient orbs for icons</li>
+                                    <li>• Bold, heavy typography</li>
+                                    <li>• Clean card-based UI</li>
+                                    <li>• Witty, self-aware copy</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<FMKTemplates />, document.getElementById('root'));
+    </script>
+</body>
+</html>
